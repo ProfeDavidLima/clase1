@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Proyecto de vida</title>
+  <style>
+    /* ===== Estilos (editables) ===== */
+    :root {
+      --fondo: #ffffff;       /* color de fondo de todas las páginas */
+      --texto: #222222;       /* color de los títulos */
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--fondo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      overflow: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Cada página ocupa toda la pantalla; solo una se ve a la vez */
+    .pagina {
+      display: none;
+      height: 100%;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 12px;
+    }
+    .pagina.activa { display: flex; }
+
+    .pagina h1 {
+      font-size: clamp(1.2rem, 3.5vw, 2rem);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* La imagen se ajusta a la pantalla sin deformarse (relación 2:3) */
+    .pagina img {
+      flex: 1 1 auto;
+      min-height: 0;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      -webkit-user-drag: none;
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Página de inicio: en blanco -->
+  <section class="pagina activa" id="p0"></section>
+
+  <!-- Página 1 -->
+  <section class="pagina" id="p1">
+    <h1>Objetivos</h1>
+    <img src="imagenes/1.png" alt="Objetivos" width="1024" height="1536">
+  </section>
+
+  <!-- Página 2 -->
+  <section class="pagina" id="p2">
+    <h1>Acuerdos</h1>
+    <img src="imagenes/2.png" alt="Acuerdos" width="1024" height="1536">
+  </section>
+
+  <!-- Página 3 -->
+  <section class="pagina" id="p3">
+    <h1>Metodología</h1>
+    <img src="imagenes/3.png" alt="Metodología" width="1024" height="1536">
+  </section>
+
+  <!-- Página 4 -->
+  <section class="pagina" id="p4">
+    <h1>Materiales</h1>
+    <img src="imagenes/4.png" alt="Materiales" width="1024" height="1536">
+  </section>
+
+  <!-- Página 5 -->
+  <section class="pagina" id="p5">
+    <h1>Evaluación</h1>
+    <img src="imagenes/5.png" alt="Evaluación" width="1024" height="1536">
+  </section>
+
+  <script>
+    /* ===== Acceso solo por enlace directo =====
+       No hay navegación por clic, toque, deslizamiento ni teclado.
+       La página se elige únicamente con la dirección:
+         index.html      -> página de inicio en blanco
+         index.html#1    -> Objetivos
+         index.html#2    -> Acuerdos
+         index.html#3    -> Metodología
+         index.html#4    -> Materiales
+         index.html#5    -> Evaluación */
+    var TOTAL = 5;
+
+    function mostrarSegunEnlace() {
+      var n = parseInt(location.hash.replace('#', ''), 10);
+      if (!(n >= 1 && n <= TOTAL)) n = 0;
+      var paginas = document.querySelectorAll('.pagina');
+      for (var i = 0; i < paginas.length; i++) {
+        paginas[i].classList.toggle('activa', i === n);
+      }
+    }
+
+    window.addEventListener('hashchange', mostrarSegunEnlace);
+    mostrarSegunEnlace();
+  </script>
+</body>
+</html>
